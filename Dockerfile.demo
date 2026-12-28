@@ -1,0 +1,25 @@
+FROM node:22-alpine AS web
+WORKDIR /web
+COPY web/package.json web/package-lock.json ./
+RUN npm ci
+COPY web/ ./
+RUN npm run build
+
+FROM maven:3.9-eclipse-temurin-21 AS server
+WORKDIR /server
+COPY server/pom.xml ./
+RUN mvn -q -B dependency:go-offline
+COPY server/src ./src
+COPY --from=web /web/dist/web/browser ./src/main/resources/static
+RUN mvn -q -B package -DskipTests
+
+# Public demo: PostgreSQL runs inside the same container, on the loopback interface only.
+# Nothing is kept: every restart begins again from the sample data. Not for real use.
+FROM eclipse-temurin:21-jre-alpine
+RUN apk add --no-cache postgresql17 && adduser -D app
+USER app
+COPY --from=server /server/target/service-desk.jar /app.jar
+COPY --chmod=755 scripts/demo-start.sh /demo-start.sh
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=50"
+EXPOSE 8090
+ENTRYPOINT ["/demo-start.sh"]

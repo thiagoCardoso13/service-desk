@@ -1,0 +1,10 @@
+target/
+.DS_Store
+*.log
+.idea/
+.claude/
+node_modules/
+dist/
+.angular/
+test-results/
+playwright-report/

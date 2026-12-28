@@ -1,0 +1,7 @@
+**/node_modules
+**/target
+**/dist
+**/.angular
+web/.vscode
+e2e
+.git
