@@ -5,6 +5,9 @@
 A help desk for incident tickets, with deadlines that count only working hours.
 Angular 22, Spring Boot 4 and PostgreSQL.
 
+**[Live demo](https://service-desk-mklj.onrender.com)**: sign in as `carla` (agent), `ana` (requester) or `elena` (manager), password `demo-pass-1`.
+Free hosting: the first visit after a quiet spell can take a minute or more, and the data starts over.
+
 ![A ticket being worked on](docs/demo.gif)
 
 ## What it does
